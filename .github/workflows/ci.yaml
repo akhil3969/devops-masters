@@ -20,4 +20,27 @@ jobs:
           echo "Test completed successfully"
           echo "Publishing Secret ${{ secrets.AKHIL_DEVOPSS}}"
           echo "Publishing Variable ${{ vars.MY_VAR}}"
- 
+
+  deploy:
+    needs: test
+    if: github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build image tagged with commit SHA
+        run: docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/epita-flask:${{ github.sha }} .
+
+      - name: Login to Docker Hub
+        run: echo "${{ secrets.DOCKERHUB_TOKEN }}" | docker login -u "${{ secrets.DOCKERHUB_USERNAME }}" --password-stdin
+
+      - name: Push image
+        run: docker push ${{ secrets.DOCKERHUB_USERNAME }}/epita-flask:${{ github.sha }}
+
+      - name: Pull image and echo digest
+        run: |
+          docker rmi ${{ secrets.DOCKERHUB_USERNAME }}/epita-flask:${{ github.sha }}
+          docker pull ${{ secrets.DOCKERHUB_USERNAME }}/epita-flask:${{ github.sha }}
+          echo "Image digest:"
+          docker inspect --format='{{index .RepoDigests 0}}' ${{ secrets.DOCKERHUB_USERNAME }}/epita-flask:${{ github.sha }}
+
