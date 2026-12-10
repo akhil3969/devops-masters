@@ -19,5 +19,5 @@ jobs:
           .venv/bin/python -m unittest discover -s test -v
           echo "Test completed successfully"
           echo "Publishing Secret ${{ secrets.AKHIL_DEVOPSS}}"
-          echo "Publishing Variable ${{ vars.AKHIL_DEVOPS}}"
+          echo "Publishing Variable ${{ vars.MY_VAR}}"
  
