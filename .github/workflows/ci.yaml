@@ -17,7 +17,7 @@ jobs:
           python3 -m venv .venv
           .venv/bin/pip install -r requirements.txt
           .venv/bin/python -m unittest discover -s test -v
-      - run: echo "Test completed successfully"
-      echo "Publishing Secret ${{ secrets.AKHIL_DEVOPSS}}"
+          echo "Test completed successfully"
+          echo "Publishing Secret ${{ secrets.AKHIL_DEVOPSS}}"
           echo "Publishing Variable ${{ vars.AKHIL_DEVOPS}}"
  
